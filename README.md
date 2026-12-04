@@ -1,0 +1,50 @@
+# Wideband 3–5 GHz Charge-Pump PLL
+
+Cadence Virtuoso simulation project for a coarse/fine-tuned charge-pump PLL
+implemented in a gpdk 45 nm CMOS environment. The design targets a 3–5 GHz
+output range; the attached transient results show two operating points near
+4.0 GHz and 4.4 GHz.
+
+## Architecture
+
+```text
+Reference and feedback clocks
+             │
+             ▼
+       Phase-frequency detector
+             │
+             ▼
+          Charge pump
+             │
+             ▼
+     Second-order loop filter
+             │
+             ▼
+ Current-starved 3-stage ring VCO ──► internal ÷2 ──► PLL output
+             ▲                                      │
+             └──────────── feedback ÷40 ◄───────────┘
+```
+
+The ring VCO uses analog fine tuning and a SAR-style digital coarse-tuning
+loop. A digital frequency comparator performs successive-approximation
+coarse calibration. The VCO runs at approximately twice the PLL output
+frequency; an internal divide-by-2 produces the 4.0/4.4 GHz output operating
+points.
+
+## Simulation results
+
+| Target output | Simulated output |
+| ---: | ---: |
+| 4.0 GHz | 3.99488 GHz |
+| 4.4 GHz | 4.40798 GHz |
+
+Cadence Virtuoso transient simulations report 7.02 fs integrated RMS jitter
+and 1.49 mW locked-state power. These are simulation results, not
+measurements from fabricated silicon.
+
+## Tools and files
+
+- **Simulation:** Cadence Virtuoso / Spectre
+- **Process environment:** gpdk 45 nm
+
+Foundry PDK files and restricted process models are not included.
