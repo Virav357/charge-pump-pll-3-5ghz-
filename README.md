@@ -31,6 +31,12 @@ coarse calibration. The VCO runs at approximately twice the PLL output
 frequency; an internal divide-by-2 produces the 4.0/4.4 GHz output operating
 points.
 
+### Circuit schematics
+
+![Top-level charge-pump PLL schematic](images/pll-top-level-schematic.png)
+
+![Three-stage current-starved ring VCO schematic](images/vco-three-stage-ring-schematic.png)
+
 ## Simulation results
 
 | Target output | Simulated output |
@@ -41,6 +47,16 @@ points.
 Cadence Virtuoso transient simulations report 7.02 fs integrated RMS jitter
 and 1.49 mW locked-state power. These are simulation results, not
 measurements from fabricated silicon.
+
+### Selected simulation plots
+
+![Coarse-tuning response](images/coarse-tuning-response.png)
+
+![Fine-tuning response](images/fine-tuning-response.png)
+
+![PLL output simulation near 4 GHz](images/pll-output-near-4ghz.png)
+
+![PLL output simulation near 4.4 GHz with the reported RMS jitter result](images/pll-output-near-4-4ghz-jitter.png)
 
 ## Tools and files
 
