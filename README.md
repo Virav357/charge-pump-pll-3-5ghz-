@@ -63,4 +63,8 @@ measurements from fabricated silicon.
 - **Simulation:** Cadence Virtuoso / Spectre
 - **Process environment:** gpdk 45 nm
 
-Foundry PDK files and restricted process models are not included.
+This repository currently contains documentation and captured schematics /
+simulation plots, not the editable Cadence design database or simulation
+netlists. The results are therefore illustrative and cannot be reproduced
+from this repository alone. Foundry PDK files and restricted process models
+are not included.
